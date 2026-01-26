@@ -4,7 +4,6 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
 export function Hero() {
   const [mounted, setMounted] = React.useState(false);
 
@@ -78,12 +77,44 @@ export function Hero() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          {/* Event Badge */}
+          {/* === NEW LARGE COLLEGE & CLUB SECTION === */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            className="mb-8 space-y-4 md:space-y-6"
+          >
+            {/* PSG College of Technology - large */}
+            <div className="flex items-center justify-center gap-4 md:gap-6">
+              <img
+                src="/assets/psgtechlogo.jpeg"
+                alt="PSG Logo"
+                className="h-14 md:h-20 lg:h-24 w-auto object-contain"
+              />
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
+                PSG College of Technology
+              </h2>
+            </div>
+
+            {/* Coding Club - large */}
+            <div className="flex items-center justify-center gap-4 md:gap-6">
+              <img
+                src="/coding-club-logo.png" // ← replace with actual path/URL to your Coding Club logo
+                alt="Coding Club Logo"
+                className="h-12 md:h-16 lg:h-20 w-auto object-contain"
+              />
+              <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-accent">
+                Coding Club
+              </h3>
+            </div>
+          </motion.div>
+
+          {/* Original small badge – kept unchanged, now below the large text */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8 border border-primary/20"
+            transition={{ delay: 0.35 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-10 border border-primary/20"
           >
             <Code2 className="w-4 h-4" />
             National-Level Hackathon
@@ -93,7 +124,7 @@ export function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 0.4 }}
             className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4 tracking-tight"
           >
             AI-Enabled Transformative Technologies for{" "}
@@ -104,7 +135,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.5 }}
             className="text-2xl md:text-3xl font-semibold text-accent mb-6"
           >
             AI4Dev '26
@@ -114,17 +145,17 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            transition={{ delay: 0.6 }}
             className="text-lg text-muted-foreground mb-12"
           >
-            Presented by: <span className="font-semibold">Coding Club</span>
+           
           </motion.p>
 
           {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.7 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Button
@@ -149,7 +180,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
+          transition={{ delay: 0.9, duration: 0.6 }}
           className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           {[
@@ -162,8 +193,8 @@ export function Hero() {
               key={index}
               className="text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-border/50 shadow-sm"
             >
-              <p className="text-2xl font-bold text-primary">{stat.value}</p>
-              <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+              <p className="text-blue-600 text-2xl font-bold dark:text-white">{stat.value}</p>
+              <p className="text-lg  mt-5 text-black">{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -182,4 +213,3 @@ export function Hero() {
     </section>
   );
 }
-

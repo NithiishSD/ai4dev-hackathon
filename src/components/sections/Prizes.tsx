@@ -7,19 +7,20 @@ import { Card } from "@/components/ui/Card";
 
 const prizes = [
   {
-    position: "1st Prize",
-    amount: "₹30,000",
-    icon: "🥇",
-    color: "from-yellow-400 to-yellow-600",
-    features: ["Cash Prize", "Certificate", "Mentorship", "Swag Kit"],
-  },
-  {
     position: "2nd Prize",
     amount: "₹20,000",
     icon: "🥈",
     color: "from-gray-300 to-gray-500",
     features: ["Cash Prize", "Certificate", "Mentorship", "Swag Kit"],
   },
+  {
+    position: "1st Prize",
+    amount: "₹30,000",
+    icon: "🥇",
+    color: "from-yellow-400 to-yellow-600",
+    features: ["Cash Prize", "Certificate", "Mentorship", "Swag Kit"],
+  },
+ 
   {
     position: "3rd Prize",
     amount: "₹10,000",
@@ -117,12 +118,8 @@ export function Prizes() {
                 </div>
               </Card>
 
-              {/* Badge for 2nd Prize */}
-              {index === 1 && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-sm font-semibold rounded-full">
-                  Most Popular
-                </div>
-              )}
+             
+              
             </motion.div>
           ))}
         </div>

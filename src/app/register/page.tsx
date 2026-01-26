@@ -260,7 +260,7 @@ export default function RegisterPage() {
 
                   <div className="space-y-2 md:col-span-2">
                     <label className="text-sm font-medium text-white">
-                      Total Members (2-4) *
+                      Total Members (2-3) *
                     </label>
                     <select
                       name="totalMembers"

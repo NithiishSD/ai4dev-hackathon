@@ -1,20 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { EventOverview } from "@/components/sections/EventOverview";
-import { EventDetails } from "@/components/sections/EventDetails";
-import { Eligibility } from "@/components/sections/Eligibility";
-import { Rules } from "@/components/sections/Rules";
-import { ProblemDomains } from "@/components/sections/ProblemDomains";
-import { HackathonTimeline } from "@/components/sections/HackathonTimeline";
-import { SubmissionDetails } from "@/components/sections/SubmissionDetails";
-import { RegistrationFlow } from "@/components/sections/RegistrationFlow";
-import { Prizes } from "@/components/sections/Prizes";
-import { Jury } from "@/components/sections/Jury";
-import { Contact } from "@/components/sections/Contact";
+import { Navbar } from "../components/Navbar";
+import { Footer } from "../components/Footer";
+import { Hero } from "../components/sections/Hero";
+import { EventOverview } from "../components/sections/EventOverview";
+import { EventDetails } from "../components/sections/EventDetails";
+import { Eligibility } from "../components/sections/Eligibility";
+import { Rules } from "../components/sections/Rules";
+import { ProblemDomains } from "../components/sections/ProblemDomains";
+import { HackathonTimeline } from "../components/sections/HackathonTimeline";
+import { SubmissionDetails } from "../components/sections/SubmissionDetails";
+import { RegistrationFlow } from "../components/sections/RegistrationFlow";
+import { Prizes } from "../components/sections/Prizes";
+import { Jury } from "../components/sections/Jury";
+import { Contact } from "../components/sections/Contact";
 
 export default function Home() {
   const [visibleSections, setVisibleSections] = React.useState<Set<string>>(new Set());

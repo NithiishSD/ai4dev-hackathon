@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { User, Building2 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
+import { Card } from "../ui/Card";
 
 const juryMembers = [
   {

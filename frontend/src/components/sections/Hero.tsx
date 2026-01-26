@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Code2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button } from "../ui/Button";
 
 export function Hero() {
   const [mounted, setMounted] = React.useState(false);

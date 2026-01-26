@@ -3,8 +3,8 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Video, Github, FileText, Building, Users } from "lucide-react";
-import { Card } from "@/components/ui/Card";
-import { cn } from "@/lib/utils";
+import { Card } from "../ui/Card";
+import { cn } from "../../lib/utils";
 
 export function HackathonTimeline() {
   const [mounted, setMounted] = React.useState(false);

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { Card } from "@/components/ui/Card";
+import { Card } from "../ui/Card";
 
 const contacts = [
   {

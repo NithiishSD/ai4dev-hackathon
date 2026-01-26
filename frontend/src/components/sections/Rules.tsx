@@ -3,8 +3,8 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Gavel } from "lucide-react";
-import { Card } from "@/components/ui/Card";
-import { cn } from "@/lib/utils";
+import { Card } from "../ui/Card";
+import { cn } from "../../lib/utils";
 
 const rulesItems = [
   {

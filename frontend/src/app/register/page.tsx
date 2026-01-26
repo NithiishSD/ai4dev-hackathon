@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 const problemDomains = [
   "Sustainable Development and Climate Action",
   "Smart Cities and Urban Innovation",

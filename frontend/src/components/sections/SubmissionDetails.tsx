@@ -3,8 +3,8 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Upload, FileText, Github, Video } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Card } from "@/components/ui/Card";
+import { cn } from "../../lib/utils";
+import { Card } from "../ui/Card";
 
 export function SubmissionDetails() {
   const [mounted, setMounted] = React.useState(false);

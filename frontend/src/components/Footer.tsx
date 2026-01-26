@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Github, Linkedin, Twitter, Instagram } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();

@@ -3,8 +3,8 @@
 import * as React from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { Button } from "./ui/Button";
+import { cn } from "../lib/utils";
 
 const navItems = [
   { name: "Overview", href: "#overview" },

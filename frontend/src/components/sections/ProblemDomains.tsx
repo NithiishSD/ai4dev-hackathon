@@ -14,8 +14,8 @@ import {
   Wrench,
   Shield,
 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
-import { cn } from "@/lib/utils";
+import { Card } from "../ui/Card";
+import { cn } from "../../lib/utils";
 
 const domains = [
   {

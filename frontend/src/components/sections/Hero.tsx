@@ -6,6 +6,7 @@ import { ArrowRight, Code2 } from "lucide-react";
 import { Button } from "../ui/Button";
 
 export function Hero() {
+  
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -160,7 +161,8 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Button
-              onClick={() => (window.location.href = "/register")}
+              onClick={() => (window.location.href = "/register" 
+              )}
               size="lg"
               className="group"
             >

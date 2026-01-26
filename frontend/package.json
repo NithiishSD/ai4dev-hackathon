@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev ",
+    "api": "cd ../backend && set FLASK_APP=app.py && venv\\Scripts\\python.exe -m flask run --no-debugger",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

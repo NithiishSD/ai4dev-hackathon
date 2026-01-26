@@ -56,9 +56,10 @@ export function Navbar() {
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-1">
+          {/* Desktop Navigation + Register Button */}
+          <div className="hidden md:flex md:items-center md:space-x-1">
+            {/* Nav links */}
+            <div className="flex items-baseline space-x-1">
               {navItems.map((item) => (
                 <button
                   key={item.name}
@@ -66,17 +67,25 @@ export function Navbar() {
                   className={cn(
                     "px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200",
                     isScrolled
-                      ? "text-foreground hover:text-primary"
-                      : "text-foreground/80 hover:text-black"
+                      ? "text-black hover:text-primary"
+                      : "text-foreground/80 hover:text-white"
                   )}
                 >
                   {item.name}
                 </button>
               ))}
             </div>
+
+            {/* Register Button – placed on the far right */}
+            <div className="ml-4">
+              <Button
+                onClick={() => (window.location.href = "/register")}
+                className="transition-all duration-200 hover:scale-105"
+              >
+                Register Now
+              </Button>
+            </div>
           </div>
-
-
 
           {/* Mobile menu button */}
           <div className="md:hidden">
@@ -112,7 +121,7 @@ export function Navbar() {
                 {item.name}
               </button>
             ))}
-            <div className="pt-4">
+            <div className="pt-4 px-3">
               <Button
                 onClick={() => (window.location.href = "/register")}
                 className="w-full transition-all duration-200 hover:scale-105"
@@ -126,4 +135,3 @@ export function Navbar() {
     </motion.nav>
   );
 }
-

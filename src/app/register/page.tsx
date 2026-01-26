@@ -3,7 +3,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
-
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 const problemDomains = [
   "Sustainable Development and Climate Action",
   "Smart Cities and Urban Innovation",
@@ -52,19 +53,25 @@ const Button = ({ children, variant = "default", disabled = false, onClick, type
   );
 };
 
-const Navbar = () => (
-  <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur border-b border-gray-800">
-    <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-      <div className="text-xl font-bold text-white">AI4Dev '26</div>
-      <a 
-        href="/" 
-        className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
-      >
-        Home
-      </a>
-    </div>
-  </nav>
-);
+const Navbar = () => {
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur border-b border-gray-800">
+      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+        {/* Logo */}
+        <div className="text-xl font-bold text-white">AI4Dev '26</div>
+
+        <Button asChild>
+  <Link href="/" className={cn(
+    "text-gray-300 hover:text-primary hover:bg-primary/10",
+    "transition-colors duration-200 focus-visible:ring-2"
+  )}>
+    Home
+  </Link>
+</Button>
+      </div>
+    </nav>
+  );
+};
 
 const Footer = () => (
   <footer className="bg-gray-900 border-t border-gray-800 py-8 mt-12">

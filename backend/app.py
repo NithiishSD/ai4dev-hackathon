@@ -16,9 +16,9 @@ app = Flask(__name__)
 CORS(app) 
 
 cloudinary.config(
-    cloud_name = 'ddryoj8uf',
-    api_key = '377119521563635',
-    api_secret = 'konUJGx2YFxbs4WUK4jdM_gsczY',
+    cloud_name = os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    api_key = os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret = os.environ.get('CLOUDINARY_API_SECRET'),
     secure = True
 )
 
@@ -26,7 +26,7 @@ database_url = os.environ.get('DATABASE_URL')
 if database_url and database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:varun@localhost:5432/hackathon_db"
+app.config['SQLALCHEMY_DATABASE_URI'] = database_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024 
@@ -34,8 +34,8 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 465
 app.config['MAIL_USE_TLS'] = False  
 app.config['MAIL_USE_SSL'] = True
-app.config['MAIL_USERNAME'] = '24pw37@psgtech.ac.in'
-app.config['MAIL_PASSWORD'] = 'zbdv nnxe ctiz osjb'
+app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
 
 mail = Mail(app)
 db = SQLAlchemy(app)

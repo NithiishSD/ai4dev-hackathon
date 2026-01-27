@@ -105,7 +105,7 @@ export default function SignIn() {
     setFeedback({ type: '', message: '' });
 
     try {
-      const response = await fetch('/api/signin', {
+      const response = await fetch('http://localhost:5000/api/signin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credentials),
@@ -114,10 +114,10 @@ export default function SignIn() {
       const data = await response.json();
 
       if (response.ok) {
-        localStorage.setItem('userId', data.user_id);
+        localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('userEmail', data.email);
         setFeedback({ type: 'success', message: 'Sign In Successful!' });
-        setTimeout(() => window.location.href = '/dashboard', 1000);
+        setTimeout(() => window.location.href = '/', 1000);
       } else {
         setFeedback({ type: 'error', message: data.message || 'Invalid credentials' });
       }
@@ -136,7 +136,7 @@ export default function SignIn() {
     setFeedback({ type: '', message: '' });
 
     try {
-      const response = await fetch('/api/send-otp', {
+      const response = await fetch('http://localhost:5000/api/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: resetData.email, purpose: 'reset' }),
@@ -164,7 +164,7 @@ export default function SignIn() {
     setFeedback({ type: '', message: '' });
 
     try {
-      const response = await fetch('/api/reset-password', {
+      const response = await fetch('http://localhost:5000/api/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resetData),

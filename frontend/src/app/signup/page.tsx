@@ -92,7 +92,7 @@ export default function SignUp() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/send-otp', {
+      const response = await fetch('http://localhost:5000/api/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -127,7 +127,7 @@ export default function SignUp() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/signup', {
+      const response = await fetch('http://localhost:5000/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp, password }),
@@ -137,7 +137,7 @@ export default function SignUp() {
 
       if (response.ok) {
         // Save session data
-        localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('userEmail', email);
         setFeedback({ type: 'success', message: "Account Created! Redirecting to registration..." });
         setTimeout(() => window.location.href = '/register', 1500);

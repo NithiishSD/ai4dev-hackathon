@@ -16,9 +16,9 @@ app = Flask(__name__)
 CORS(app) 
 
 cloudinary.config(
-    cloud_name = os.environ.get('CLOUDINARY_CLOUD_NAME'),
-    api_key = os.environ.get('CLOUDINARY_API_KEY'),
-    api_secret = os. environ.get('CLOUDINARY_API_SECRET' ),
+    cloud_name = 'ddryoj8uf',
+    api_key = '377119521563635',
+    api_secret = 'konUJGx2YFxbs4WUK4jdM_gsczY',
     secure = True
 )
 
@@ -26,7 +26,7 @@ database_url = os.environ.get('DATABASE_URL')
 if database_url and database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = database_url or 'postgresql://postgres:root@localhost/confluence_db'
+app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:varun@localhost:5432/hackathon_db"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024 
@@ -34,8 +34,8 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 465
 app.config['MAIL_USE_TLS'] = False  
 app.config['MAIL_USE_SSL'] = True
-app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
-app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
+app.config['MAIL_USERNAME'] = '24pw37@psgtech.ac.in'
+app.config['MAIL_PASSWORD'] = 'zbdv nnxe ctiz osjb'
 
 mail = Mail(app)
 db = SQLAlchemy(app)
@@ -91,32 +91,43 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(300), nullable=False)
-    bonafide_file = db.Column(db.String(300), nullable=True)
-    idea_registration = db.relationship('IdeaRegistration', backref='user', uselist=False)
-    inventor_registration = db.relationship('InventorRegistration', backref='user', uselist=False)
-    poster_registration = db.relationship('PosterRegistration', backref='user', uselist=False)
-    participation_registration = db.relationship('ParticipationRegistration', backref='user', uselist=False)
+    hackathon_registration = db.relationship('HackathonRegistration', backref='user', uselist=False)
 
-class IdeaRegistration(db.Model):
-    __tablename__ = 'idea_registrations'
+class HackathonRegistration(db.Model):
+    __tablename__ = 'hackathon_registrations'
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-    registration_id = db.Column(db.String(20)) # NEW COLUMN: Stores IP0001
-    
-    team_name = db.Column(db.String(100))
-    team_size = db.Column(db.Integer)
-    members = db.Column(db.Text) 
-    domain = db.Column(db.String(150))
-    sub_domain = db.Column(db.String(150))
-    title = db.Column(db.String(200))
-    problem_statement = db.Column(db.Text)
-    solution = db.Column(db.Text)
-    trl_level = db.Column(db.String(50))
-    product_file = db.Column(db.String(300))
-    media_file = db.Column(db.String(300))
-    bonafide_file = db.Column(db.String(300))
+    # Optional: link to logged-in user
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
+    # Public registration ID like HACK0001
+    registration_id = db.Column(db.String(20), unique=True, index=True)
+    # ----------------------------
+    # Team Information
+    # ----------------------------
+    team_name = db.Column(db.String(150), nullable=False)
+    institution_name = db.Column(db.String(200), nullable=False)
+    team_size = db.Column(db.Integer, nullable=False)
+    # JSON string of members array
+    members = db.Column(db.Text, nullable=False)
+    # ----------------------------
+    # Project Information
+    # ----------------------------
+    problem_domain = db.Column(db.String(150), nullable=False)
+    project_title = db.Column(db.String(300), nullable=False)
+    github_repo_link = db.Column(db.String(500), nullable=False)
+    demo_video_url = db.Column(db.String(500), nullable=False)
+    # ----------------------------
+    # Files (store file paths)
+    # ----------------------------
+    ppt_file = db.Column(db.String(300), nullable=True)
+    bonafide_file = db.Column(db.String(300), nullable=False)
+    # ----------------------------
+    # Agreement
+    # ----------------------------
+    agree_to_rules = db.Column(db.Boolean, default=False)
+    # ----------------------------
+    # Metadata
+    # ----------------------------
     submitted_at = db.Column(db.DateTime, default=datetime.utcnow)
-
 
 # --- ROUTES ---
 
@@ -128,37 +139,44 @@ def setup_db():
 
 @app.route('/api/send-otp', methods=['POST'])
 def send_otp():
-    data = request.json
-    email = data.get('email')
-    # Default to 'signup' if not specified to maintain backward compatibility
-    purpose = data.get('purpose', 'signup') 
-
-    if not email:
-        return jsonify({'message': 'Email is required'}), 400
-
-    existing_user = User.query.filter_by(email=email).first()
-
-    # LOGIC CHANGE: 
-    # If signing up, fail if user exists.
-    # If resetting password, fail if user DOES NOT exist.
-    if purpose == 'signup':
-        if existing_user:
-            return jsonify({'message': 'Email already registered'}), 400
-    elif purpose == 'reset':
-        if not existing_user:
-            return jsonify({'message': 'No account found with this email'}), 404
-
-    # Generate OTP
-    otp = str(random.randint(100000, 999999))
-    otp_storage[email] = otp  # Store in memory (or use DB/Redis in production)
-
     try:
-        msg = Message('Your Verification OTP', sender=app.config['MAIL_USERNAME'], recipients=[email])
+        print("JSON RECEIVED:", request.json)
+
+        data = request.json
+        email = data.get('email')
+        purpose = data.get('purpose', 'signup')
+
+        if not email:
+            return jsonify({'message': 'Email is required'}), 400
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if purpose == 'signup':
+            if existing_user:
+                return jsonify({'message': 'Email already registered'}), 400
+        elif purpose == 'reset':
+            if not existing_user:
+                return jsonify({'message': 'No account found with this email'}), 404
+
+        otp = str(random.randint(100000, 999999))
+        otp_storage[email] = otp
+
+        msg = Message(
+            'Your Verification OTP',
+            sender=app.config['MAIL_USERNAME'],
+            recipients=[email]
+        )
         msg.body = f"Your OTP is: {otp}"
         mail.send(msg)
+
         return jsonify({'message': 'OTP sent successfully'}), 200
+
     except Exception as e:
-        return jsonify({'message': 'Failed to send OTP', 'error': str(e)}), 500
+        print("🔥 OTP ERROR:", repr(e))
+        return jsonify({
+            'message': 'Failed to send OTP',
+            'error': str(e)
+        }), 500
     
 @app.route('/api/reset-password', methods=['POST'])
 def reset_password():
@@ -227,63 +245,115 @@ def signin():
 
 @app.route('/api/status/<int:user_id>', methods=['GET'])
 def get_status(user_id):
-    idea = IdeaRegistration.query.filter_by(user_id=user_id).first()
+    idea = HackathonRegistration.query.filter_by(user_id=user_id).first()
     
     # Return the ACTUAL ID string (e.g., "IP0001") if it exists, else null
     return jsonify({
         "ideaPitching": idea.registration_id if idea else None
     })
 
-@app.route('/api/register/idea', methods=['POST'])
-def register_idea():
+@app.route('/api/registration', methods=['POST'])
+def hackathon_registration():
     try:
-        user_id = request.form.get('userId')
+        # ----------------------------
+        # Optional user (if logged in)
+        # ----------------------------
+        user_id = request.form.get('userId')  # can be None
+        # ----------------------------
+        # Files
+        # ----------------------------
         print(request.files)
-        bonafide_url = upload_to_cloudinary(request.files.get('bonafideFile'), 'idea_bonafide')
-        product_url = upload_to_cloudinary(request.files.get('productFile'), 'idea_product') 
-        # -------------------------------------------
-        media_input = request.files.get('mediaFile')
-        if media_input:
-            media_url = upload_to_cloudinary(media_input, 'idea_media')
+        # Bonafide is mandatory
+        bonafide_file = request.files.get('bonafideFile')
+        if not bonafide_file:
+            return jsonify({"message": "Bonafide file is required"}), 400
+
+        bonafide_url = upload_to_cloudinary(bonafide_file, 'hackathon_bonafide')
+
+        # PPT is optional
+        ppt_file = request.files.get('pptFile')
+        if ppt_file:
+            ppt_url = upload_to_cloudinary(ppt_file, 'hackathon_ppt')
         else:
-            media_url = request.form.get('mediaFile')
+            ppt_url = None
 
-        new_idea = IdeaRegistration(
+        # ----------------------------
+        # Create DB object
+        # ----------------------------
+        new_registration = HackathonRegistration(
             user_id=user_id,
+
             team_name=request.form.get('teamName'),
-            team_size=request.form.get('teamSize'),
-            members=request.form.get('members'),
-            domain=request.form.get('domain'),
-            sub_domain=request.form.get('subDomain'),
-            title=request.form.get('title'),
-            problem_statement=request.form.get('problemStatement'),
-            solution=request.form.get('solution'),
-            trl_level=request.form.get('trlLevel'),
-            product_file=product_url,
-            media_file=media_url,
-            bonafide_file=bonafide_url # Save here
-        )       
-        new_idea.registration_id = f"IP{str(new_idea.user_id).zfill(4)}" 
+            institution_name=request.form.get('institutionName'),
+            team_size=request.form.get('totalMembers'),
 
-        db.session.add(new_idea)
-        db.session.commit() 
-                
-        # (Email code remains the same...)
-        user = User.query.get(user_id)
-        if user:
-            msg = Message('Confluence Registration Confirmed: Idea Pitching', sender=app.config['MAIL_USERNAME'], recipients=[user.email])
-            msg.body = f"Hello,\n\nYour registration for Idea Pitching was successful.\nYour Registration ID is: {new_idea.registration_id}\n\nGood luck!"
-            mail.send(msg)
+            members=request.form.get('members'),  # JSON string
 
-        return jsonify({"message": "Idea Registered Successfully", "regId": new_idea.registration_id}), 201
+            problem_domain=request.form.get('problemDomain'),
+            project_title=request.form.get('projectTitle'),
+            github_repo_link=request.form.get('githubRepoLink'),
+            demo_video_url=request.form.get('demoVideoURL'),
+
+            ppt_file=ppt_url,
+            bonafide_file=bonafide_url,
+
+            agree_to_rules=request.form.get('agreeToRules') == "true"
+        )
+
+        # ----------------------------
+        # Generate Registration ID
+        # ----------------------------
+        db.session.add(new_registration)
+        db.session.flush()  # gets ID without commit
+
+        new_registration.registration_id = f"HACK{str(new_registration.id).zfill(5)}"
+
+        db.session.commit()
+
+        # ----------------------------
+        # Optional email
+        # ----------------------------
+        if user_id:
+            user = User.query.get(user_id)
+            if user:
+                msg = Message(
+                    'Hackathon Registration Confirmed',
+                    sender=app.config['MAIL_USERNAME'],
+                    recipients=[user.email]
+                )
+                msg.body = f"""
+Hello,
+
+Your Hackathon registration was successful.
+
+Your Registration ID: {new_registration.registration_id}
+
+Good luck!
+"""
+                mail.send(msg)
+
+        # ----------------------------
+        # Success
+        # ----------------------------
+        return jsonify({
+            "message": "Registration submitted successfully",
+            "regId": new_registration.registration_id
+        }), 201
+
     except Exception as e:
-        return jsonify({"message": "Registration Failed", "error": str(e)}), 500
+        db.session.rollback()
+        print("Hackathon Registration Error:", e)
+        return jsonify({
+            "message": "Registration failed",
+            "error": str(e)
+        }), 500
+
 
 @app.route('/api/admin/all-data', methods=['GET'])
 def get_admin_data():
     try:
         # Fetch all records
-        ideas = IdeaRegistration.query.all()
+        ideas = HackathonRegistration.query.all()
 
         user_count = User.query.count()
         # Serialize them
@@ -295,4 +365,6 @@ def get_admin_data():
         return jsonify({"message": "Failed to fetch admin data", "error": str(e)}), 500
 
 if __name__ == '__main__':
+    # with app.app_context():
+    #     db.create_all()
     app.run(debug=True, host='0.0.0.0', port=5000)

@@ -130,6 +130,16 @@ export function Hero() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
                 PSG College of Technology
               </h2>
+              <img
+                src="/assets/75.jpeg"
+                alt="PSG Logo"
+                className="h-14 md:h-20 lg:h-24 w-auto object-contain"
+              />
+               <img
+                src="/assets/100.jpeg"
+                alt="PSG Logo"
+                className="h-14 md:h-20 lg:h-24 w-auto object-contain"
+              />
             </div>
 
             {/* Coding Club - large */}

@@ -13,16 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI4Dev '26 - National-Level Hackathon | AI-Enabled Transformative Technologies",
+  title: "PSG TECH AI4Dev '26 - National-Level Hackathon | AI-Enabled Transformative Technologies",
   description: "Join the National-Level Hackathon 'AI-Enabled Transformative Technologies for Global Development' (AI4Dev '26). Develop innovative AI solutions addressing real-world challenges. Register now!",
   keywords: ["AI4Dev", "hackathon", "AI", "artificial intelligence", "national hackathon", "innovation", "technology", "development", "coding", "competition"],
   authors: [{ name: "Coding Club" }],
   creator: "Coding Club",
+
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://ai4dev-hackathon.vercel.app",
-    title: "AI4Dev '26 - National-Level Hackathon",
+    title: "PSG TECH AI4Dev'26 - National-Level Hackathon",
     description: "AI-Enabled Transformative Technologies for Global Development. Join India's premier AI hackathon event.",
     siteName: "AI4Dev '26",
     images: [
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "AI4Dev '26 Hackathon",
+        alt: "AI4Dev'26 Hackathon",
       },
     ],
   },

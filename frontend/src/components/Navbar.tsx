@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X, LogOut, User } from "lucide-react";
 
+
 const navItems = [
   { name: "Overview", href: "#overview" },
   { name: "Details", href: "#details" },
@@ -35,7 +36,7 @@ export function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = React.useState(false);
   const [userEmail, setUserEmail] = React.useState("");
   const { scrollY } = useScroll();
-
+  
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
   });
@@ -88,7 +89,37 @@ export function Navbar() {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+  // Inside your Navbar component
+  React.useEffect(() => {
+  if (mobileMenuOpen) {
+    // 1. Block scrolling
+    document.body.style.overflow = 'hidden';
 
+    // 2. Optional: block pointer events on everything except the menu
+    // (only if you don't use a visible backdrop)
+    document.body.style.pointerEvents = 'auto';
+
+    // 3. Prevent pinch-zoom & weird touch behavior on mobile
+    const preventDefault = (e: TouchEvent) => {
+      e.preventDefault();
+    };
+    document.addEventListener('touchmove', preventDefault, { passive: false });
+
+    // 4. Try to re-enable pointer events on the menu (may need delay)
+    const enableMenu = () => {
+      
+    };
+    const timer = setTimeout(enableMenu, 50); // small delay after render
+
+    // Cleanup
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.pointerEvents = '';
+      document.removeEventListener('touchmove', preventDefault);
+      clearTimeout(timer);
+    };
+  }
+}, [mobileMenuOpen]);
   return (
     <motion.nav
       className={cn(
@@ -121,7 +152,7 @@ export function Navbar() {
                   className={cn(
                     "px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200",
                     isScrolled
-                      ? "text-black hover:text-primary"
+                      ? "text-black  hover:text-primary"
                       : "text-foreground/80 hover:text-white"
                   )}
                 >
@@ -171,9 +202,9 @@ export function Navbar() {
                   <button
                     onClick={handleSignInClick}
                     className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-lg transition-colors hover:scale-105 bg-primary ",
+                      "px-4 py-2 text-sm font-medium rounded-lg transition-colors hover:scale-105 bg-primary  ",
                       isScrolled
-                        ? "text-white-700 hover:text-white "
+                        ? "text-white  hover:text-white "
                         : "text-white/90 hover:text-white "
                     )}
                   >
@@ -198,7 +229,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
                 "inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors",
-                isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-white/80"
+                isScrolled ? "text-black hover:text-primary" : "text-black dark:text-white dark:hover:text-white/80 hover:text-black"
               )}
             >
               {mobileMenuOpen ? (
@@ -213,11 +244,12 @@ export function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
+        
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-white border-b border-border"
+          className="md:hidden bg-background border-b border-border"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {/* Navigation Items */}
@@ -225,18 +257,18 @@ export function Navbar() {
               <button
                 key={item.name}
                 onClick={() => handleNavClick(item.href)}
-                className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted transition-colors duration-200"
+                className="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted transition-colors duration-200"
               >
                 {item.name}
               </button>
             ))}
 
             {/* Mobile Auth Section */}
-            <div className="pt-4 px-3 space-y-3 border-t border-border">
+            <div className="pt-4 px-3 space-y-3 gap:3 border-t border-border">
               {isLoggedIn ? (
                 <>
                   {/* User Email */}
-                  <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 bg-gray-100 rounded-lg">
+                  <div className="flex items-center gap-2 px-3 py-3 text-sm text-gray-700 bg-gray-100 rounded-lg">
                     <User className="h-4 w-4" />
                     <span className="truncate">{userEmail}</span>
                   </div>
@@ -244,7 +276,7 @@ export function Navbar() {
                   {/* Register Button */}
                   <Button
                     onClick={handleRegisterClick}
-                    className="w-full transition-all duration-200 "
+                    className="w-full  transition-all duration-200 "
                   >
                     Register Now
                   </Button>
@@ -263,7 +295,7 @@ export function Navbar() {
                   {/* Sign In Button */}
                   <button
                     onClick={handleSignInClick}
-                    className="w-full px-6 py-3 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all duration-200 font-medium"
+                    className="w-full px-6 py-2 text-white-700 border border-gray-300 rounded-lg dark:hover:bg-gray-50 dark:hover:text-black hover:bg-primary hover:text-white transition-all duration-200 font-medium"
                   >
                     Sign In
                   </button>

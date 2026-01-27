@@ -239,7 +239,7 @@ export function Hero() {
               key={index}
               className="text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-border/50 shadow-sm"
             >
-              <p className=" text-primary text-2xl font-bold dark:text-white">{stat.value}</p>
+              <p className="  text-2xl font-bold text-white">{stat.value}</p>
               <p className="text-lg  mt-1 text-black">{stat.label}</p>
             </div>
           ))}

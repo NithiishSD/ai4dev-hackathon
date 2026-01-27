@@ -153,7 +153,7 @@ export default function SignUp() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-950 flex flex-col">
+    <main className="min-h-screen bg-gray-950  flex flex-col">
       <Navbar />
       
       <div className="flex-1 flex items-center justify-center px-4 pt-24 pb-12">

@@ -145,7 +145,7 @@ export function Hero() {
             {/* Coding Club - large */}
             <div className="flex items-center justify-center gap-4 md:gap-6">
               <img
-                src="/coding-club-logo.png" // ← replace with actual path/URL to your Coding Club logo
+                src="/assets/codingclub.jpeg" // ← replace with actual path/URL to your Coding Club logo
                 alt="Coding Club Logo"
                 className="h-12 md:h-16 lg:h-20 w-auto object-contain"
               />
@@ -239,7 +239,7 @@ export function Hero() {
               key={index}
               className="text-center p-6 rounded-2xl bg-white/50 backdrop-blur-sm border border-border/50 shadow-sm"
             >
-              <p className=" text-primary text-2xl font-bold dark:text-white">{stat.value}</p>
+              <p className="  text-2xl font-bold text-white">{stat.value}</p>
               <p className="text-lg  mt-1 text-black">{stat.label}</p>
             </div>
           ))}

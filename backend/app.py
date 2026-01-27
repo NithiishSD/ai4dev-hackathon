@@ -37,6 +37,7 @@ app.config['MAIL_USE_SSL'] = True
 app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
 app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
 
+
 mail = Mail(app)
 db = SQLAlchemy(app)
 
@@ -358,7 +359,7 @@ def get_admin_data():
         user_count = User.query.count()
         # Serialize them
         return jsonify({
-            "ideaPitching": [serialize_model(i) for i in ideas],
+            "hackathon_registration": [serialize_model(i) for i in ideas],
             "totalUsers": user_count
         }), 200
     except Exception as e:
@@ -366,5 +367,5 @@ def get_admin_data():
 
 if __name__ == '__main__':
     # with app.app_context():
-    #     db.create_all()
+    #      db.create_all()
     app.run(debug=True, host='0.0.0.0', port=5000)

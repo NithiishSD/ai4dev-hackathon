@@ -229,7 +229,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={cn(
                 "inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors",
-                isScrolled ? "text-black hover:text-primary" : "text-black dark:text-white dark:hover:text-white/80 hover:text-black"
+                isScrolled ? "text-black hover:text-primary" : " text-white hover:text-white/80 "
               )}
             >
               {mobileMenuOpen ? (
@@ -295,7 +295,7 @@ export function Navbar() {
                   {/* Sign In Button */}
                   <button
                     onClick={handleSignInClick}
-                    className="w-full px-6 py-2 text-white-700 border border-gray-300 rounded-lg dark:hover:bg-gray-50 dark:hover:text-black hover:bg-primary hover:text-white transition-all duration-200 font-medium"
+                    className="w-full px-6 py-2 text-white-700 border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-black  transition-all duration-200 font-medium"
                   >
                     Sign In
                   </button>

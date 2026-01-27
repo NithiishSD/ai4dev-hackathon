@@ -145,7 +145,7 @@ export function Hero() {
             {/* Coding Club - large */}
             <div className="flex items-center justify-center gap-4 md:gap-6">
               <img
-                src="/coding-club-logo.png" // ← replace with actual path/URL to your Coding Club logo
+                src="/assets/codingclub.jpeg" // ← replace with actual path/URL to your Coding Club logo
                 alt="Coding Club Logo"
                 className="h-12 md:h-16 lg:h-20 w-auto object-contain"
               />

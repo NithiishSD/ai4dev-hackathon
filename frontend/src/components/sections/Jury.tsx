@@ -6,19 +6,26 @@ import { User, Building2, Linkedin, GraduationCap } from "lucide-react";
 
 // Card Component
 const Card = ({ children, className = "" }) => (
-  <div className={`bg-muted rounded-lg shadow-sm border ${className}`}>
+  <div
+    className={`
+       bg-slate-900 
+      rounded-xl shadow-sm border  border-slate-800 
+      hover:shadow-md transition-shadow duration-300
+      ${className}
+    `}
+  >
     {children}
   </div>
 );
 
-// --- Data ---
+// --- Data (unchanged) ---
 
 const juryMembers = [
-  { name: "Mr. Madhusudhan", role: "Senior Manager, Product Management, AI SoC", company: "Intel, Bangalore", linkedin: "https://www.linkedin.com/in/madhusudan-k/", image: "" },
-  { name: "Dr. Srinivasan Aruchamy", role: "Principal Scientist", company: "CSIR-CMERI", linkedin: "https://www.linkedin.com/in/dr-srinivasan-aruchamy/", image: "" },
-  { name: "Mr. Azad Sheriff", role: "Director / Software Architect", company: "Octa, Bangalore", image: "" },
-  { name: "Dr. C. S. Saravana Kumar", role: "Senior Software Architect", company: "Bosch Global Software Technologies", linkedin: "https://www.linkedin.com/in/dr-saravana-kumar-c-s/", image: "" },
-  { name: "Ms. Usha Rengaraju", role: "Kaggle Grandmaster, Head of Research", company: "Exa Protocol", linkedin: "https://www.linkedin.com/in/usha-rengaraju/", image: "" },
+  { name: "Mr. Madhusudhan", role: "Senior Manager, Product Management, AI SoC", company: "Intel, Bangalore", linkedin: "https://www.linkedin.com/in/madhusudan-k/", image: "/assets/madhusudhan.png" },
+  { name: "Dr. Srinivasan Aruchamy", role: "Principal Scientist", company: "CSIR-CMERI", linkedin: "https://www.linkedin.com/in/dr-srinivasan-aruchamy/", image: "/assets/srinvasan.png" },
+  { name: "Mr. Azad Sheriff", role: "Director / Software Architect", company: "Octa, Bangalore", image: "/assets/azadsheriff.png" },
+  { name: "Dr. C. S. Saravana Kumar", role: "Senior Software Architect", company: "Bosch Global Software Technologies", linkedin: "https://www.linkedin.com/in/dr-saravana-kumar-c-s/", image: "/assets/saravankumar.png" },
+  { name: "Ms. Usha Rengaraju", role: "Kaggle Grandmaster, Head of Research", company: "Exa Protocol", linkedin: "https://www.linkedin.com/in/usha-rengaraju/", image: "/assets/usha.jpeg" },
 ];
 
 const facultyCoordinators = [
@@ -44,62 +51,67 @@ const associateCoordinators = [
 
 // --- Member Card Component ---
 
-const MemberCard = ({ member, index, isStudent = false }) => (
+const MemberCard = ({ member, index, isStudent = false,isstaff =false }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ duration: 0.4, delay: index * 0.05 }}
+    transition={{ duration: 0.5, delay: index * 0.08 }}
   >
-    <Card className="p-5 h-full hover:shadow-md transition-all duration-300 border-gray-200 ">
-      <div className="flex items-center gap-4">
+    <Card className="p-6 h-full">
+      <div className="flex items-start gap-4">
+        {/* Photo / Icon */}
         <div className="relative flex-shrink-0">
-          {/* Photo Section - Bigger for Jury/Faculty Members */}
-          <div className={`rounded-full flex items-center justify-center overflow-hidden ${
-            isStudent 
-              ? 'w-12 h-12 bg-purple-100' 
-              : 'w-20 h-20 bg-blue-50 border-2 border-blue-200'
-          }`}>
+          <div
+            className={`
+              rounded-full flex items-center justify-center overflow-hidden border-2
+              ${(isStudent || isstaff)
+                ? 'w-14 h-14 bg-indigo-50 border-indigo-100' 
+                : 'w-24 h-24 bg-blue-50 border-blue-200'
+              }
+            `}
+          >
             {member.image ? (
-              <img 
-                src={member.image} 
+              <img
+                src={member.image}
                 alt={member.name}
                 className="w-full h-full object-cover"
               />
+            ) : isStudent ? (
+              <GraduationCap className="w-7 h-7 text-indigo-600/80" />
             ) : (
-              isStudent ? (
-                <GraduationCap className="w-6 h-6 text-gray-600" />
-              ) : (
-                <User className="w-8 h-8 text-blue-600" />
-              )
+              <User className="w-8 h-8 text-blue-600/80" />
             )}
           </div>
-          
-          {/* LinkedIn Badge - Only for non-students with LinkedIn */}
+
+          {/* LinkedIn badge */}
           {!isStudent && member.linkedin && (
-            <a 
-              href={member.linkedin} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="absolute -bottom-1 -right-1 bg-background border-2 border-white rounded-full p-1.5 text-[#0077b5] hover:scale-110 transition-transform shadow-md"
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute -bottom-1 -right-1 bg-slate-800 border-2 border-slate-700 rounded-full p-1.5 shadow-md hover:scale-110 transition-transform"
+              aria-label={`LinkedIn profile of ${member.name}`}
             >
-              <Linkedin className="w-4 h-4 fill-current" />
+              <Linkedin className="w-4 h-4 text-[#0A66C2]" />
             </a>
           )}
         </div>
-        
-        <div className="overflow-hidden flex-1">
-          <h3 className="font-bold text-gray-900 leading-tight truncate text-base">
+
+        {/* Text content */}
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-slate-100 text-lg leading-tight truncate">
             {member.name}
           </h3>
-          {/* Only show Role for Experts/Faculty */}
+
           {!isStudent && member.role && (
-            <p className="text-xs text-blue-600 font-medium mt-0.5 truncate">
+            <p className="text-sm text-blue-400 font-medium mt-0.5">
               {member.role}
             </p>
           )}
-          <div className="flex items-center gap-1 text-xs text-gray-500 mt-1">
-            <Building2 className="w-3 h-3" />
+
+          <div className="flex items-center gap-1.5 text-sm text-slate-400 mt-1.5">
+            <Building2 className="w-4 h-4 flex-shrink-0" />
             <span className="truncate">{member.company}</span>
           </div>
         </div>
@@ -108,75 +120,75 @@ const MemberCard = ({ member, index, isStudent = false }) => (
   </motion.div>
 );
 
-// --- Section Header Component ---
+// --- Section Header ---
 
-const SectionHeader = ({ title, subtitle }) => (
-  <div className="mb-10 text-center px-4 ">
-    <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-gray-900">
+const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
+  <div className="mb-12 text-center">
+    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
       {title}
     </h2>
     {subtitle && (
-      <p className="text-gray-600 text-sm md:text-base max-w-xl mx-auto">
+      <p className="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
         {subtitle}
       </p>
     )}
-    <div className="h-1 w-12 bg-blue-500/40 mx-auto mt-4 rounded-full" />
+    <div className="h-1 w-16 bg-blue-500/60 mx-auto mt-5 rounded-full" />
   </div>
 );
 
-// --- Main Component ---
+// --- Main Jury Component ---
 
 export function Jury() {
   const [mounted, setMounted] = React.useState(false);
-  
+
   React.useEffect(() => {
     setMounted(true);
   }, []);
-  
+
   if (!mounted) return null;
 
   return (
-    <div className="py-20 bg-gray-50 space-y-24">
-      {/* Experts Section */}
-      <section className="max-w-7xl mx-auto px-4">
-        <SectionHeader 
-          title="Jury & Industry Experts" 
-          subtitle="Learn from and be evaluated by industry leaders" 
+    <div className="py-20 md:py-24 bg-slate-950 space-y-28 md:space-y-32">
+      {/* Jury & Industry Experts */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <SectionHeader
+          title="Jury & Industry Experts"
+          subtitle="Learn from and be evaluated by leaders shaping the future of AI & technology"
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {juryMembers.map((m, i) => (
             <MemberCard key={`jury-${i}`} member={m} index={i} />
           ))}
         </div>
       </section>
 
-      {/* Faculty Section */}
-      <section className="max-w-7xl mx-auto px-4">
-        <SectionHeader 
-          title="Faculty Coordinators" 
-          subtitle="Mentorship from our academic experts" 
+      {/* Faculty Coordinators */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <SectionHeader
+          title="Faculty Coordinators"
+          subtitle="Guidance and support from our esteemed academic mentors"
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 lg:gap-8">
           {facultyCoordinators.map((m, i) => (
-            <MemberCard key={`fac-${i}`} member={m} index={i} />
+            <MemberCard key={`fac-${i}`} member={m} index={i} isstaff />
           ))}
         </div>
       </section>
 
-      {/* 3rd Year Leads */}
-      <section className="max-w-7xl mx-auto px-4">
+      {/* Lead Coordinators */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <SectionHeader title="Lead Coordinators" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-6">
           {leadCoordinators.map((m, i) => (
             <MemberCard key={`lead-${i}`} member={m} index={i} isStudent />
           ))}
         </div>
       </section>
 
-      {/* 2nd Year Associates */}
-      <section className="max-w-7xl mx-auto px-4">
+      {/* Associate Coordinators */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <SectionHeader title="Associate Coordinators" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto gap-4">
+        <div className="grid grid-cols-1  sm:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-6 ">
           {associateCoordinators.map((m, i) => (
             <MemberCard key={`assoc-${i}`} member={m} index={i} isStudent />
           ))}

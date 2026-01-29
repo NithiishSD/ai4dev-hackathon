@@ -16,9 +16,9 @@ app = Flask(__name__)
 CORS(app) 
 
 cloudinary.config(
-    cloud_name = 'ddryoj8uf',
-    api_key = '377119521563635',
-    api_secret = 'konUJGx2YFxbs4WUK4jdM_gsczY',
+    cloud_name = 'dqsamywao',
+    api_key = '657295489615681',
+    api_secret = 'igJPVnGAHVBRZ3nauJ6XIPji__A',
     secure = True
 )
 
